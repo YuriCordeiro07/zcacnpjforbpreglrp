@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="./sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="./sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="./sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="./sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="Aggregation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="./sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZGWCA_CNPJFORBRANCHREGAPI_SRV" xml:lang="pt" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="Z_A_BPsRegisteredByCNPJAPIType" sap:label="BPs cadastrados por CNPJ" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="CNPJBranch"/>
+                </Key>
+                <Property Name="CNPJBranch" Type="Edm.String" Nullable="false" MaxLength="16" sap:display-format="UpperCase" sap:label="Número do CNPJ"/>
+                <Property Name="Customer" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Cliente" sap:quickinfo="Nº cliente"/>
+                <Property Name="CompanyCode" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Empresa"/>
+                <Property Name="PlantCode" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Local de negócios"/>
+                <Property Name="StatusCNPJ" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="Status de CNPJs cad." sap:quickinfo="Status de CNPJs para cadastro"/>
+                <Property Name="ShippingType" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="Tipo de expedição"/>
+                <Property Name="StorageLocation" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Depósito"/>
+            </EntityType>
+            <EntityType Name="Z_A_CNPJForBranchRegType" sap:label="CNPJs para cadastro de filiais - API" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="CNPJBranch"/>
+                </Key>
+                <Property Name="CNPJBranch" Type="Edm.String" Nullable="false" MaxLength="16" sap:display-format="UpperCase" sap:label="Número do CNPJ"/>
+                <Property Name="CompanyName" Type="Edm.String" MaxLength="35" sap:label="Nome" sap:quickinfo="Nome 1"/>
+                <Property Name="StateRegistration" Type="Edm.String" MaxLength="18" sap:display-format="UpperCase" sap:label="Inscrição Estadual"/>
+                <Property Name="TimeZoneState" Type="Edm.String" MaxLength="6" sap:display-format="UpperCase" sap:label="Fuso horário" sap:quickinfo="Fuso horário do endereço"/>
+                <Property Name="Language" Type="Edm.String" MaxLength="2" sap:label="Código de idioma"/>
+                <Property Name="Street" Type="Edm.String" MaxLength="60" sap:label="Rua"/>
+                <Property Name="HouseNumber" Type="Edm.String" MaxLength="10" sap:label="Nº"/>
+                <Property Name="District" Type="Edm.String" MaxLength="40" sap:label="Bairro"/>
+                <Property Name="City" Type="Edm.String" MaxLength="40" sap:label="Cidade"/>
+                <Property Name="Region" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="Região" sap:quickinfo="Região (estado federal, estado federado, província, condado)"/>
+                <Property Name="HouseNumberSupplement" Type="Edm.String" MaxLength="10" sap:label="Complemento"/>
+                <Property Name="CityPostalCode" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Código postal" sap:quickinfo="Código postal da localidade"/>
+                <Property Name="EMailAddress" Type="Edm.String" MaxLength="241" sap:label="Endereço de e-mail"/>
+                <Property Name="TelNumber" Type="Edm.String" MaxLength="30" sap:display-format="UpperCase" sap:label="Telefone" sap:quickinfo="Primeiro nº de telefone: código + nº"/>
+                <Property Name="Country" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="Chave do país"/>
+                <Property Name="StatusCNPJ" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="Status de CNPJs cad." sap:quickinfo="Status de CNPJs para cadastro"/>
+                <Property Name="CreateOn" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Modificado em" sap:quickinfo="Data da última modificação"/>
+                <Property Name="CreateAt" Type="Edm.Time" Precision="0" sap:label="Hora de modificação"/>
+                <Property Name="CreateBy" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="Modificado por" sap:quickinfo="Nome do responsável pela modificação do objeto"/>
+            </EntityType>
+            <EntityType Name="Z_C_CNPJForBranchRegLRPType" sap:label="CNPJs para cadastro de filiais - List report" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="CNPJBranch"/>
+                </Key>
+                <Property Name="CNPJBranch" Type="Edm.String" Nullable="false" MaxLength="16" sap:display-format="UpperCase" sap:label="Número do CNPJ"/>
+                <Property Name="CompanyName" Type="Edm.String" MaxLength="35" sap:label="Nome" sap:quickinfo="Nome 1"/>
+                <Property Name="StateRegistration" Type="Edm.String" MaxLength="18" sap:display-format="UpperCase" sap:label="Inscrição Estadual"/>
+                <Property Name="TimeZoneState" Type="Edm.String" MaxLength="6" sap:display-format="UpperCase" sap:label="Fuso horário" sap:quickinfo="Fuso horário do endereço"/>
+                <Property Name="Language" Type="Edm.String" MaxLength="2" sap:label="Código de idioma"/>
+                <Property Name="Street" Type="Edm.String" MaxLength="60" sap:label="Rua"/>
+                <Property Name="HouseNumber" Type="Edm.String" MaxLength="10" sap:label="Nº"/>
+                <Property Name="District" Type="Edm.String" MaxLength="40" sap:label="Bairro"/>
+                <Property Name="City" Type="Edm.String" MaxLength="40" sap:label="Cidade"/>
+                <Property Name="Region" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="Região" sap:quickinfo="Região (estado federal, estado federado, província, condado)"/>
+                <Property Name="HouseNumberSupplement" Type="Edm.String" MaxLength="10" sap:label="Complemento"/>
+                <Property Name="CityPostalCode" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Código postal" sap:quickinfo="Código postal da localidade"/>
+                <Property Name="EMailAddress" Type="Edm.String" MaxLength="241" sap:label="Endereço de e-mail"/>
+                <Property Name="TelNumber" Type="Edm.String" MaxLength="30" sap:display-format="UpperCase" sap:label="Telefone" sap:quickinfo="Primeiro nº de telefone: código + nº"/>
+                <Property Name="Country" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="Chave do país"/>
+                <Property Name="StatusCNPJ" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:text="to_StatusRegister/StatusRegText" sap:label="Status de CNPJs cad." sap:quickinfo="Status de CNPJs para cadastro" sap:value-list="fixed-values"/>
+                <Property Name="StatusCNPJCriticality" Type="Edm.Byte"/>
+                <Property Name="CreateOn" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:filter-restriction="interval" sap:label="Modificado em" sap:quickinfo="Data da última modificação"/>
+                <Property Name="CreateAt" Type="Edm.Time" Precision="0" sap:label="Hora de modificação"/>
+                <Property Name="CreateBy" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="Modificado por" sap:quickinfo="Nome do responsável pela modificação do objeto"/>
+                <NavigationProperty Name="to_StatusRegister" Relationship="ZGWCA_CNPJFORBRANCHREGAPI_SRV.assoc_5F13F9EC81E9DB8485A13F64C5293F0F" FromRole="FromRole_assoc_5F13F9EC81E9DB8485A13F64C5293F0F" ToRole="ToRole_assoc_5F13F9EC81E9DB8485A13F64C5293F0F"/>
+            </EntityType>
+            <EntityType Name="Z_I_DD07V_STATUS_REGType" sap:label="Status de CNPJs para cadastro" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="StatusReg"/>
+                </Key>
+                <Property Name="StatusReg" Type="Edm.String" Nullable="false" MaxLength="2" sap:display-format="UpperCase" sap:text="StatusRegText" sap:label="Status de CNPJs cad." sap:quickinfo="Status de CNPJs para cadastro"/>
+                <Property Name="StatusRegText" Type="Edm.String" MaxLength="60" sap:label="Descrição breve" sap:quickinfo="Texto breve para valores fixos"/>
+            </EntityType>
+            <ComplexType Name="DummyFunctionImportResult">
+                <Property Name="IsInvalid" Type="Edm.Boolean" sap:label="Verdadeiro"/>
+            </ComplexType>
+            <Association Name="assoc_5F13F9EC81E9DB8485A13F64C5293F0F" sap:content-version="1">
+                <End Type="ZGWCA_CNPJFORBRANCHREGAPI_SRV.Z_C_CNPJForBranchRegLRPType" Multiplicity="1" Role="FromRole_assoc_5F13F9EC81E9DB8485A13F64C5293F0F"/>
+                <End Type="ZGWCA_CNPJFORBRANCHREGAPI_SRV.Z_I_DD07V_STATUS_REGType" Multiplicity="0..1" Role="ToRole_assoc_5F13F9EC81E9DB8485A13F64C5293F0F"/>
+                <ReferentialConstraint>
+                    <Principal Role="ToRole_assoc_5F13F9EC81E9DB8485A13F64C5293F0F">
+                        <PropertyRef Name="StatusReg"/>
+                    </Principal>
+                    <Dependent Role="FromRole_assoc_5F13F9EC81E9DB8485A13F64C5293F0F">
+                        <PropertyRef Name="StatusCNPJ"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <EntityContainer Name="ZGWCA_CNPJFORBRANCHREGAPI_SRV_Entities" m:IsDefaultEntityContainer="true" sap:message-scope-supported="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="Z_A_BPsRegisteredByCNPJAPI" EntityType="ZGWCA_CNPJFORBRANCHREGAPI_SRV.Z_A_BPsRegisteredByCNPJAPIType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="Z_A_CNPJForBranchReg" EntityType="ZGWCA_CNPJFORBRANCHREGAPI_SRV.Z_A_CNPJForBranchRegType" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="Z_C_CNPJForBranchRegLRP" EntityType="ZGWCA_CNPJFORBRANCHREGAPI_SRV.Z_C_CNPJForBranchRegLRPType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="Z_I_DD07V_STATUS_REG" EntityType="ZGWCA_CNPJFORBRANCHREGAPI_SRV.Z_I_DD07V_STATUS_REGType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <AssociationSet Name="assoc_5F13F9EC81E9DB8485A13F64C5293F0F" Association="ZGWCA_CNPJFORBRANCHREGAPI_SRV.assoc_5F13F9EC81E9DB8485A13F64C5293F0F" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="Z_C_CNPJForBranchRegLRP" Role="FromRole_assoc_5F13F9EC81E9DB8485A13F64C5293F0F"/>
+                    <End EntitySet="Z_I_DD07V_STATUS_REG" Role="ToRole_assoc_5F13F9EC81E9DB8485A13F64C5293F0F"/>
+                </AssociationSet>
+                <FunctionImport Name="ModifyStatus" ReturnType="ZGWCA_CNPJFORBRANCHREGAPI_SRV.DummyFunctionImportResult" m:HttpMethod="POST" sap:action-for="ZGWCA_CNPJFORBRANCHREGAPI_SRV.Z_C_CNPJForBranchRegLRPType">
+                    <Parameter Name="CNPJBranch" Type="Edm.String" Mode="In" MaxLength="16"/>
+                    <Parameter Name="StatusNew" Type="Edm.String" Mode="In" MaxLength="2" Nullable="true"/>
+                </FunctionImport>
+            </EntityContainer>
+            <Annotations Target="ZGWCA_CNPJFORBRANCHREGAPI_SRV.Z_C_CNPJForBranchRegLRPType/StatusCNPJ" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Status de CNPJs para cadastro"/>
+                        <PropertyValue Property="CollectionPath" String="Z_I_DD07V_STATUS_REG"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="StatusCNPJ"/>
+                                    <PropertyValue Property="ValueListProperty" String="StatusReg"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="StatusRegText"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZGWCA_CNPJFORBRANCHREGAPI_SRV.ZGWCA_CNPJFORBRANCHREGAPI_SRV_Entities" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Aggregation.ApplySupported">
+                    <Record>
+                        <PropertyValue Property="Transformations">
+                            <Collection>
+                                <String>aggregate</String>
+                                <String>groupby</String>
+                                <String>filter</String>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="Rollup" EnumMember="None"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZGWCA_CNPJFORBRANCHREGAPI_SRV.ZGWCA_CNPJFORBRANCHREGAPI_SRV_Entities/Z_C_CNPJForBranchRegLRP" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="CreateOn"/>
+                                    <PropertyValue Property="AllowedExpressions" String="SingleRange"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <atom:link rel="self" href="https://dev.sap.cantustore.com.br:44380/sap/opu/odata/sap/ZGWCA_CNPJFORBRANCHREGAPI_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="https://dev.sap.cantustore.com.br:44380/sap/opu/odata/sap/ZGWCA_CNPJFORBRANCHREGAPI_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

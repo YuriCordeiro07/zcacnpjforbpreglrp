@@ -1,0 +1,40 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core"
+	xmlns="sap.m"
+	xmlns:f="sap.f"
+	xmlns:form="sap.ui.layout.form"
+	xmlns:mvc="sap.ui.core.mvc">
+
+	<Dialog title="{i18n>statusDialogTitle}" busyDelay="0">
+
+		<content>
+			<form:Form >
+				<form:layout>
+					<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="true" emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false" />
+				</form:layout>
+				<form:formContainers>
+					<form:FormContainer>
+						<form:FormElement label="{i18n>statusNew}">
+                  <ComboBox id="StatusNew"	showSecondaryValues= "true"	filterSecondaryValues= "true" 	selectedKey="{statusDialog>/StatusNew}" 
+				  items="{
+						path: '/Z_I_DD07V_STATUS_REG',
+						sorter: { path: 'StatusReg' }
+					}">
+					<core:ListItem key="{StatusReg}" text="{StatusRegText}" additionalText="{StatusReg}"/>
+				</ComboBox>
+						</form:FormElement>
+
+					</form:FormContainer>
+				</form:formContainers>
+			</form:Form>
+		</content>
+
+		<beginButton>
+			<Button type="Emphasized" text="{i18n>modifyStatus}" press="onConfirmModifyStatus"/>
+		</beginButton>
+
+		<endButton>
+			<Button text="{i18n>cancel}" press="onCancelModStatusDialog"/>
+		</endButton>
+
+	</Dialog>
+</core:FragmentDefinition>
